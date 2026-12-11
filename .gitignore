@@ -2,3 +2,4 @@ node_modules/
 atlas-credentials.env
 .env
 data/local-db.json
+Claude outputs/
