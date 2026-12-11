@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Login — Site Content Manager</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen font-sans">
+
+  <!-- Login View -->
+  <main id="login-view" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+      <div class="mb-6">
+        <span class="inline-block px-2.5 py-1 text-xs font-semibold bg-blue-50 text-blue-700 rounded-full mb-2">Private CMS</span>
+        <h1 class="text-2xl font-bold text-slate-900">Admin Sign In</h1>
+        <p class="text-sm text-slate-500 mt-1">Sign in to manage website content stored in MongoDB.</p>
+      </div>
+
+      <div id="login-error" class="hidden mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700"></div>
+
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label for="username" class="block text-sm font-medium text-slate-700 mb-1">Username</label>
+          <input id="username" name="username" type="text" required autocomplete="username"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+        </div>
+        <div>
+          <label for="password" class="block text-sm font-medium text-slate-700 mb-1">Password</label>
+          <input id="password" name="password" type="password" required autocomplete="current-password"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+        </div>
+        <button type="submit" id="login-btn"
+          class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition cursor-pointer">
+          Sign In
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Admin Dashboard View -->
+  <div id="dashboard-view" class="hidden min-h-screen flex flex-col">
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="font-bold text-slate-900">Site Content Manager</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-medium border border-emerald-200">MongoDB Connected</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="/" target="_blank" class="text-sm text-slate-600 hover:text-blue-600 font-medium">View Site ↗</a>
+          <button id="logout-btn" class="px-3.5 py-1.5 rounded-lg border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-100 cursor-pointer">
+            Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="max-w-5xl mx-auto w-full px-4 sm:px-6 py-8 flex-1 space-y-6">
+      <div id="save-banner" class="hidden p-3.5 rounded-xl text-sm font-medium"></div>
+
+      <form id="cms-form" class="space-y-6">
+        <!-- Hero Section -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+          <h2 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2">Hero Section</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Status Badge</label>
+              <input data-field="hero.badge" type="text" class="cms-input w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Main Headline (H1)</label>
+              <input data-field="hero.title" type="text" class="cms-input w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Subtitle / Intro</label>
+              <textarea data-field="hero.subtitle" rows="3" class="cms-input w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Primary CTA</label>
+              <input data-field="hero.primaryCta" type="text" class="cms-input w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Secondary CTA</label>
+              <input data-field="hero.secondaryCta" type="text" class="cms-input w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Stats -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+          <h2 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2">Key Stats</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Experience</label>
+              <input data-field="stats.experience" type="text" class="cms-input w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Clients</label>
+              <input data-field="stats.clients" type="text" class="cms-input w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Growth / ROI</label>
+              <input data-field="stats.growth" type="text" class="cms-input w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+          </div>
+        </section>
+
+        <!-- About -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+          <h2 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2">About Section</h2>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">About Title</label>
+              <input data-field="about.title" type="text" class="cms-input w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Bio</label>
+              <textarea data-field="about.bio" rows="3" class="cms-input w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Mission</label>
+              <textarea data-field="about.mission" rows="2" class="cms-input w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+          <h2 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2">Contact Information</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Email</label>
+              <input data-field="contact.email" type="email" class="cms-input w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Phone</label>
+              <input data-field="contact.phone" type="text" class="cms-input w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Location</label>
+              <input data-field="contact.location" type="text" class="cms-input w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">WhatsApp URL</label>
+              <input data-field="contact.whatsapp" type="text" class="cms-input w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+          </div>
+        </section>
+
+        <!-- CTA Banner & Footer -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+          <h2 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2">CTA Banner & Footer</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">CTA Title</label>
+              <input data-field="ctaBanner.title" type="text" class="cms-input w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">CTA Button Text</label>
+              <input data-field="ctaBanner.buttonText" type="text" class="cms-input w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">CTA Subtitle</label>
+              <input data-field="ctaBanner.subtitle" type="text" class="cms-input w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Footer Tagline</label>
+              <input data-field="footer.tagline" type="text" class="cms-input w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Footer Copyright</label>
+              <input data-field="footer.copyright" type="text" class="cms-input w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+          </div>
+        </section>
+
+        <div class="flex justify-end">
+          <button type="submit" id="save-btn"
+            class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-xs cursor-pointer">
+            Save Changes to MongoDB
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const loginView = document.getElementById('login-view');
+      const dashboardView = document.getElementById('dashboard-view');
+      const loginForm = document.getElementById('login-form');
+      const loginError = document.getElementById('login-error');
+      const cmsForm = document.getElementById('cms-form');
+      const saveBanner = document.getElementById('save-banner');
+      const logoutBtn = document.getElementById('logout-btn');
+
+      function showDashboard() {
+        loginView.classList.add('hidden');
+        dashboardView.classList.remove('hidden');
+        loadContent();
+      }
+
+      function showLogin() {
+        dashboardView.classList.add('hidden');
+        loginView.classList.remove('hidden');
+      }
+
+      function setNested(obj, path, value) {
+        const parts = path.split('.');
+        let curr = obj;
+        for (let i = 0; i < parts.length - 1; i++) {
+          if (!curr[parts[i]] || typeof curr[parts[i]] !== 'object') curr[parts[i]] = {};
+          curr = curr[parts[i]];
+        }
+        curr[parts[parts.length - 1]] = value;
+      }
+
+      function getNested(obj, path) {
+        return path.split('.').reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : ''), obj);
+      }
+
+      async function loadContent() {
+        const res = await fetch('/api/content');
+        if (!res.ok) return;
+        const data = await res.json();
+        document.querySelectorAll('.cms-input').forEach((input) => {
+          const key = input.getAttribute('data-field');
+          input.value = getNested(data, key) || '';
+        });
+      }
+
+      // Check existing session
+      fetch('/api/auth/me')
+        .then((r) => (r.ok ? showDashboard() : showLogin()))
+        .catch(() => showLogin());
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        loginError.classList.add('hidden');
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value;
+
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password }),
+        });
+
+        if (res.ok) {
+          showDashboard();
+        } else {
+          const err = await res.json().catch(() => ({}));
+          loginError.textContent = err.error || 'Invalid username or password';
+          loginError.classList.remove('hidden');
+        }
+      });
+
+      cmsForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        saveBanner.classList.add('hidden');
+        const payload = {};
+        document.querySelectorAll('.cms-input').forEach((input) => {
+          setNested(payload, input.getAttribute('data-field'), input.value);
+        });
+
+        const res = await fetch('/api/content', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+
+        if (res.ok) {
+          saveBanner.textContent = 'Saved to MongoDB! Changes are now live on the main website.';
+          saveBanner.className = 'p-3.5 rounded-xl text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
+        } else {
+          saveBanner.textContent = 'Failed to save changes. Please sign in again.';
+          saveBanner.className = 'p-3.5 rounded-xl text-sm font-medium bg-red-50 text-red-800 border border-red-200';
+        }
+      });
+
+      logoutBtn.addEventListener('click', async () => {
+        await fetch('/api/auth/logout', { method: 'POST' });
+        showLogin();
+      });
+    })();
+  </script>
+</body>
+</html>

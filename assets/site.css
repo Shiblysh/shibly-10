@@ -1,0 +1,53 @@
+/* Shared styles for the Kawsar Shibly site */
+
+/* Smooth scroll reveal transitions */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Desktop Services dropdown */
+.dropdown-menu {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: all 0.2s ease;
+}
+.group:hover .dropdown-menu,
+.group:focus-within .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Active nav link */
+.nav-link.active-link {
+  color: #2563eb;
+  background-color: #eff6ff;
+}
+
+/* Accessible FAQ accordion animation */
+.faq-answer {
+  transition: max-height 0.3s ease, opacity 0.3s ease;
+}
+
+/* Keep the sticky header from covering anchored headings */
+section[id] {
+  scroll-margin-top: 90px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
